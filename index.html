@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>شركة مياه الشرب</title>
+
+  <!-- Google Font Tajawal -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#000000; 
+      --brand-dark:#0b74a6;
+      --muted:#6b7c84;
+      --card-bg:#ffffff;
+      --title-border-color: rgba(14,165,211,0.20);
+    }
+
+    html,body{height:100%}
+    body{
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: #f6fbfd;
+      color:#08323a;
+      margin:0;
+      padding-top:76px; 
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* NAV */
+    .navbar {
+      background: linear-gradient(90deg,var(--brand),var(--brand-dark));
+    }
+    .navbar .navbar-brand { color: #fff; font-weight:700; display:flex; align-items:center; gap:10px; }
+    .navbar .navbar-brand img { width:44px; height:44px; object-fit:cover; border-radius:8px; border:2px solid rgba(255,255,255,0.12); }
+
+    a.nav-link { color: rgba(255,255,255,0.95); font-weight:600; }
+    a.nav-link:hover{ color: #fff; text-decoration:underline; }
+
+    /* Unified section title */
+    .section-title{
+      color:var(--brand);
+      font-weight:700;
+      font-size:1.6rem;
+      display:inline-block;
+      padding-bottom:8px;
+      border-bottom:5px solid var(--title-border-color);
+      margin-bottom:1.25rem;
+    }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(180deg, rgba(10, 72, 91, 0.06), rgba(255,255,255,0));
+      padding:48px 0;
+    }
+    .hero .lead{ color:var(--muted); }
+
+    /* زر Primary */
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #08323a, #000000) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #08323a, #000000, #0d6efd) !important;
+  color: #fff !important;
+}
+
+/* زر Outline */
+.btn-outline-primary {
+  color: #08323a !important;
+  border: 2px solid #08323a !important;
+  background: transparent !important;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #0d6efd, #08323a, #000000) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+    /* Cards */
+    .service-card, .news-card, .project-card{ border-radius:12px; background:var(--card-bg); box-shadow:0 8px 28px rgba(8,50,58,0.06); border:1px solid rgba(5,30,36,0.04); transition:transform .25s; }
+    .service-card:hover, .news-card:hover, .project-card:hover{ transform: translateY(-6px); }
+
+    .news-img, .project-img { width:100%; height:200px; object-fit:cover; display:block; }
+
+    /* ==== Image Hover Zoom ==== */
+    .service-card img, .project-img, .news-img{
+      transition: transform .35s ease, box-shadow .35s ease;
+      will-change: transform;
+    }
+    .service-card:hover img,
+    .project-card:hover .project-img,
+    .news-card:hover .news-img{
+      transform: scale(1.06);
+      box-shadow: 0 10px 24px rgba(8,50,58,0.18);
+    }
+
+    /* Contact */
+    .contact-box{ border-radius:12px; background:linear-gradient(180deg,#fff,#fbfeff); padding:22px; box-shadow:0 10px 30px rgba(5,28,34,0.06); }
+    .contact-info-card{
+      border-radius:12px;
+      padding:18px;
+      background:linear-gradient(180deg,#f8feff,#ffffff);
+      box-shadow:0 8px 24px rgba(5,28,34,0.04);
+      height:100%;
+    }
+    .contact-info-card h5{ color:var(--brand); margin-bottom:12px; font-weight:700; }
+
+    /* Reviews small circle */
+    .review-img{ width:80px; height:80px; object-fit:cover; border-radius:50%; }
+
+    /* ==== FAQ (Accordion) Styling ==== */
+    .accordion-item{
+      border-radius:12px; overflow:hidden;
+      box-shadow:0 8px 24px rgba(8,50,58,0.06);
+      border:1px solid rgba(5,30,36,0.04);
+      margin-bottom:12px;
+      background:#fff;
+    }
+    .accordion-button{
+      font-weight:600;
+      color:#08323a;
+      background:#fff;
+    }
+    .accordion-button:not(.collapsed){
+      color:var(--brand-dark);
+      background:rgba(14,165,211,0.06);
+      box-shadow:none;
+    }
+    .accordion-button:focus{
+      border-color: rgba(14,165,211,0.35);
+      box-shadow: 0 0 0 .25rem rgba(14,165,211,.15);
+    }
+
+    /* Footer */
+    footer{ background:#013744; color:#e6f8fc; padding:24px 0; }
+
+    /* Back to top */
+    #backToTop{ position: fixed; left:18px; bottom:18px; z-index:1200; display:none; width:48px; height:48px; border-radius:50%; border:0; box-shadow:0 8px 20px rgba(7, 121, 146, 0.12); background:var(--brand); color:#fff; }
+
+        /* ====== Statistics Section (عداد) ====== */
+    #stats{ background:#f0fbff; } 
+    .stat-card{
+      border-radius:14px;
+      background:#fff;
+      box-shadow:0 8px 28px rgba(8,50,58,0.06);
+      border:1px solid rgba(5,30,36,0.04);
+      padding:22px;
+      height:100%;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .stat-card:hover{ transform: translateY(-6px); box-shadow:0 14px 34px rgba(8,50,58,0.10); }
+    .stat-icon{
+      width:52px; height:52px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(180deg, rgba(14,165,211,0.12), rgba(14,165,211,0.06));
+      color:var(--brand);
+      margin: 0 auto 8px auto;
+      font-size:24px;
+    }
+    .stat-number{ font-weight:800; color:#08323a; font-size:2rem; line-height:1; }
+    .stat-label{ color:var(--muted); margin-top:6px; }
+
+    /* Responsive tweaks */
+    @media(max-width:767px){
+      .hero .col-md-7{ order:2 }
+      .hero .col-md-5{ order:1; margin-bottom:12px }
+      .news-img, .project-img { height:160px; }
+    }
+
+/* section-gallery*/
+.gallery {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #164458;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.card p {
+  padding: 15px;
+  font-size: 16px;
+  color: #333;
+}
+
+/* section-project*/
+.projects {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #164458; 
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  margin: 15px 0 10px;
+  color: #023e8a;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  padding: 0 15px;
+  color: #555;
+}
+
+.project-info {
+  display: block;
+  margin: 15px 0;
+  font-size: 0.85rem;
+  color: #0077b6;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+    /* سكشن نصائح لترشيد المياه */
+.blog {
+  padding: 60px 20px;
+  text-align: center;
+}
+.blog h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #164458;
+}
+
+.blog-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+.card {
+  background: #f8f8f8;
+  padding: 20px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-8px);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar (ثابت) -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/images (1).jpeg" alt="لوجو الشركة" onerror="this.src='https://via.placeholder.com/44x44.png?text=Logo'">
+      شركة مياه الشرب 
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">عن الشركة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">خدمتنا</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">المشاريع</a></li>
+          <li class="nav-item"><a class="nav-link" href="#teamwork">فريق العمل</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">آراء العملاء</a></li>
+          <li class="nav-item"><a class="nav-link" href="#news">أحدث الأخبار</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">الأسئلة الشائعة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <h1 class="display-6 fw-bold">مرحبًا بكم في شركة المياه
+</h1>
+          <p class="lead">منذ تأسيسنا، وضعنا هدفًا واضحًا أمامنا وهو أن نكون مصدرًا موثوقًا للمياه النقية والخدمات المبتكرة في قطاع المياه. نحن ندرك أن المياه هي أساس الحياة، ولهذا نحرص على أن تصل إليكم بأعلى معايير الجودة والسلامة.
+
+من خلال خبرتنا وكوادرنا المؤهلة، نعمل على تطوير حلول متكاملة لإدارة المياه، بدءًا من الإنتاج والمعالجة، وصولًا إلى التوزيع وخدمات العملاء. نحن نلتزم بالابتكار المستمر للحفاظ على الموارد المائية، وضمان استدامتها للأجيال القادمة.
+
+في شركة المياه، أنتم في قلب اهتمامنا، ونسعى دائمًا لتقديم أفضل ما لدينا لخدمتكم وبناء مجتمع يعتمد على المياه النقية كحق أساسي للجميع.</p>
+          <div class="d-flex gap-2">
+            <a href="#contact" class="btn btn-primary btn-lg">اطلب خدمة</a>
+            <a href="#projects" class="btn btn-outline-primary btn-lg">مشاريعنا</a>
+          </div>
+        </div>
+        <div class="col-md-5 text-center">
+          <img src="images/home.jpg" alt="مياه" class="img-fluid rounded" style="max-height:260px; object-fit:cover;" onerror="this.src='https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=800&q=60'">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">عن الشركة</h2>
+          <p class="text-muted">تأسست شركة المياه برؤية واضحة تهدف إلى تقديم حلول مبتكرة ومستدامة في مجال المياه، مع ضمان أعلى مستويات الجودة والكفاءة. نحن نؤمن أن المياه هي شريان الحياة، ولذلك نحرص على تقديم خدماتنا بمعايير عالمية تواكب التطور وتلبي احتياجات عملائنا المتنوعة.
+
+على مدار سنوات من العمل الجاد، نجحنا في بناء سمعة قوية تقوم على الثقة، المصداقية، والالتزام. فريقنا من الخبراء والفنيين يعمل بلا كلل لضمان وصول المياه النقية إليك بأحدث التقنيات وأفضل الوسائل.
+
+نحن لا نقدم المياه فقط، بل نساهم في بناء مستقبل أفضل وأكثر أمانًا للأجيال القادمة.</p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> مراقبة جودة يومية</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> صيانة شبكات سريعة وفعّالة</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> خدمات توصيل وفواتير إلكترونية</li>
+          </ul>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="images/about us.jpg" alt="محطة معالجة" class="img-fluid rounded shadow" style="max-height:300px; object-fit:cover;" onerror="this.src='https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=60'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-5 bg-light">
+    <div class="container">
+      <h3 class="section-title text-center">خدمتنا</h3>
+      <p class="text-muted">نسعى في شركة المياه لتقديم مجموعة متكاملة من الخدمات التي تضمن راحة عملائنا وجودة المياه المقدمة لهم:</p>
+      <div class="row text-center g-4">
+        <div class="col-md-4">
+          <div class="service-card p-3 h-100">
+            <img src="images/توصيل المياه.jpg" class="img-fluid mb-3 project-img" alt="توصيل" onerror="this.src='https://via.placeholder.com/800x400?text=Service'">
+            <h5 class="fw-bold">توصيل المياه النقية</h5>
+            <p class="text-muted">نقدم خدمة توصيل المياه للمنازل والمؤسسات بسرعة وأمان، مع ضمان وصول المياه في أفضل حالة صحية وجودة عالية.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card p-3 h-100">
+            <img src="images/صيانة شبكات المياه.jpg" class="img-fluid mb-3 project-img" alt="صيانة" onerror="this.src='https://via.placeholder.com/800x400?text=Service'">
+            <h5 class="fw-bold">صيانة شبكات المياه</h5>
+            <p class="text-muted">فريق متخصص يقوم بصيانة وإصلاح شبكات المياه بسرعة واحترافية، لضمان استمرارية الخدمة دون أي انقطاع.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card p-3 h-100">
+            <img src="images/جودة المياه.jpg" class="img-fluid mb-3 project-img" alt="فحص الجودة" onerror="this.src='https://via.placeholder.com/800x400?text=Service'">
+            <h5 class="fw-bold">فحص وتحليل جودة المياه</h5>
+            <p class="text-muted">نُجري تحاليل دورية لضمان خلو المياه من الشوائب والملوثات، مع تقارير دقيقة وشفافة للعملاء.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card p-3 h-100">
+            <img src="images/معالجة مياه الصرف الصحي.jpg" class="img-fluid mb-3 project-img" alt="فحص الجودة" onerror="this.src='https://via.placeholder.com/800x400?text=Service'">
+            <h5 class="fw-bold">معالجة مياه الصرف الصحي</h5>
+            <p class="text-muted">نعمل على تشغيل أحدث محطات معالجة مياه الصرف الصحي لضمان الحفاظ على البيئه والصحه العامة.نعتمد على تقنيات متطوره لإعادة تدوير المياه واسستخدامها بشكل أمن،مما يساهم فى ترشيد الموارد المائيه وحماية مستقبل الاجيال القادمة.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card p-3 h-100">
+            <img src="images/download.jpeg" class="img-fluid mb-3 project-img" alt="فحص الجودة" onerror="this.src='https://via.placeholder.com/800x400?text=Service'">
+            <h5 class="fw-bold">خدمة تركيب عداد المياه</h5>
+            <p class="text-muted">نوفر خدمة تركيب عداد مياه جديد للمنازل والمؤسسات لضمان دقة احتساب الاستهلاك وتوفير متابعه شفافه لاستخدام المياه.يقوم فريقنا الفني بتنفيذ عملية التركيب وفق أعلى معايير الجوده والأمان،مع سرعة فى الاداء وحرص على راحة العملاء.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card p-3 h-100">
+            <img src="images/cash.jpg" class="img-fluid mb-3 project-img" alt="فحص الجودة" onerror="this.src='https://via.placeholder.com/800x400?text=Service'">
+            <h5 class="fw-bold">السداد الالكتروني للفواتير</h5>
+            <p class="text-muted">تتيح الشركة خدمة السداد الإلكتروني لفواتير المياه بكل سهولة وأمان،عبر الموقع الألكتروني او التطبيقات المختلفه،لتوفير وقت وجهد العملاء وضمان سرعة إنجاز المعاملات.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">مشاريعنا</h3>
+    <div class="projects-grid">
+
+      <!-- كارت مشروع 1-->
+      <div class="project-card">
+        <img src="images/توسعة محطة مياه الشرب – الإسكندرية.jpg" alt="مشروع 1">
+        <h3>توسعة محطة مياه الشرب – الإسكندرية</h3>
+        <p>مشروع لزيادة الطاقة الإنتاجية لتلبية احتياجات السكان.</p>
+        <span class="project-info"> الإسكندرية | 2023</span>
+      </div>
+
+      <!-- كارت مشروع 2 -->
+      <div class="project-card">
+        <img src="images/شبكة توزيع مياه جديدة – القاهرة.jpg" alt="مشروع 2">
+        <h3>شبكة توزيع مياه جديدة – القاهرة</h3>
+        <p>إنشاء خطوط أنابيب حديثة لتحسين وصول المياه للمناطق السكنية.</p>
+        <span class="project-info"> القاهرة | 2022</span>
+      </div>
+
+      <!-- كارت مشروع 3 -->
+      <div class="project-card">
+        <img src="images/محطة تحلية مياه البحر – مرسى مطروح.jpg" alt="مشروع 3">
+        <h3>محطة تحلية مياه البحر – مرسى مطروح</h3>
+        <p>محطة لتحلية مياه البحر لتوفير مياه صالحة للشرب في المناطق الساحلية.</p>
+        <span class="project-info"> مطروح | 2021</span>
+      </div>
+
+      <!-- كارت مشروع 4 -->
+      <div class="project-card">
+        <img src="images/تطوير نظام المراقبة الذكية – الدلتا.jpg" alt="مشروع 4">
+        <h3>تطوير نظام المراقبة الذكية – الدلتا</h3>
+        <p>تركيب حساسات لمراقبة جودة المياه والضغط في الشبكة.</p>
+        <span class="project-info"> الدلتا | 2023</span>
+      </div>
+
+      <!-- كارت مشروع 5 -->
+      <div class="project-card">
+        <img src="images/مشروع الصرف الصحي المتكامل – الجيزة.jpg" alt="مشروع 5">
+        <h3>مشروع الصرف الصحي المتكامل – الجيزة</h3>
+        <p>ربط شبكة صرف صحي جديدة بالمناطق العشوائية.</p>
+        <span class="project-info"> الجيزة | 2020</span>
+      </div>
+
+      <!-- كارت مشروع 6 -->
+      <div class="project-card">
+        <img src="images/تحديث محطات الضخ – أسوان.jpg" alt="مشروع 6">
+        <h3>تحديث محطات الضخ – أسوان</h3>
+        <p>صيانة وتطوير محطات ضخ المياه لزيادة الكفاءة.</p>
+        <span class="project-info"> أسوان | 2021</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- PROJECTS future-->
+  <section id="projects" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">مشاريعنا المستقبلية</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="project-card">
+            <div class="card">
+            <img src="images/النخيل.jpg" alt="مشروع 1" class="project-img" onerror="this.src='https://via.placeholder.com/800x400?text=Project'">
+            <div class="p-3">
+              <h5 class="mb-1">تحسين شبكات التوزيع - حي النخيل</h5>
+              <p class="text-muted small mb-0">تحديث خطوط التوزيع وتركيب مرافق جديدة لتحسين الضغط والجودة.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="project-card">
+            <div class="card">
+            <img src="images/محطة تنقية محلية - مدينة الفجر.jpg" alt="مشروع 2" class="project-img" onerror="this.src='https://via.placeholder.com/800x400?text=Project'">
+            <div class="p-3">
+              <h5 class="mb-1">محطة تنقية محلية - مدينة الفجر</h5>
+              <p class="text-muted small mb-0">تصميم وتركيب محطة تنقية صغيرة لتغطية احتياجات المجتمع المحلي.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="project-card">
+            <div class="card">
+            <img src="images/عدادت ذكية.jpg" alt="مشروع 2" class="project-img" onerror="this.src='https://via.placeholder.com/800x400?text=Project'">
+            <div class="p-3">
+              <h5 class="mb-1">عدادت ذكية</h5>
+              <p class="text-muted small mb-0">تركيب عدادات مياه ذكية بتقنية انترنت الاشياء لكي يستطيع العميل بمتابعة استهلاكة لحظياً من الموبايل</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="project-card">
+            <div class="card">
+            <img src="images/مبادرة تقليل الفاقد للمياه.jpg" alt="مشروع 2" class="project-img" onerror="this.src='https://via.placeholder.com/800x400?text=Project'">
+            <div class="p-3">
+              <h5 class="mb-1">مبادرة تقليل الفاقد</h5>
+              <p class="text-muted small mb-0">مشروع لتطوير شبكات المياه القديمة وصيانتها بشكل دوري باستخدام أجهزة كشف التسريب الحديثة.
+الهدف: الحفاظ على الموارد وتقليل الفاقد قبل وصول المياه للمنازل.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  SECTION GALLERY  -->
+<section id="gallery" class="py-5 bg-light">
+  <div class="container">
+  <h3 class="section-title text-center">معرض الصور</h3>
+  <div class="gallery-grid">
+    <div class="card">
+      <img src="images/مشروع محطة معالجة.jpg" alt="صورة 1">
+      <p>مشروع محطة معالجة</p>
+    </div>
+    <div class="card">
+      <img src="images/أعمال الصيانة الدورية.jpg" alt="صيانة">
+      <p>أعمال الصيانة الدورية</p>
+    </div>
+    <div class="card">
+      <img src="images/مشروعات مستقبليه.jpg" alt="مشروع">
+      <p>مشروعات مستقبلية</p>
+    </div>
+    <div class="card">
+      <img src="images/فريق العمل الميداني.jpg" alt="فريق العمل">
+      <p>فريق العمل الميداني</p>
+    </div>
+    <div class="card">
+      <img src="images/توصيل العداد.jpg" alt="عداد">
+      <p>توصيل العدادات</p>
+    </div>
+    <div class="card">
+      <img src="images/عدادت ذكية.jpg" alt="تكنولوجيا">
+      <p>العدادات الذكية</p>
+    </div>
+        <div class="card">
+      <img src="images/محطات المياه الجديدة بالأقصر.jpg" alt="تكنولوجيا">
+      <p>محطات المياه الجديدة بالأقصر</p>
+    </div>
+        <div class="card">
+      <img src="images/محطة تحلية مياه البحر – مرسى مطروح.jpg" alt="تكنولوجيا">
+      <p>محطة تحلية مياه البحر-مرس مطروح</p>
+    </div>
+        <div class="card">
+      <img src="images/مشروع الصرف الصحي المتكامل – الجيزة.jpg" alt="تكنولوجيا">
+      <p>مشروع الصرف الصحي-الجيزه</p>
+    </div>
+        <div class="card">
+      <img src="images/شبكة توزيع مياه جديدة – القاهرة.jpg" alt="تكنولوجيا">
+      <p>شبكة توزيع مياه جديدة-القاهرة</p>
+    </div>
+        <div class="card">
+      <img src="images/توصيل المياه.jpg" alt="تكنولوجيا">
+      <p>توصيل المياه</p>
+    </div>
+        <div class="card">
+      <img src="images/توسعة محطة مياه الشرب – الإسكندرية.jpg" alt="تكنولوجيا">
+      <p>توسعة محطة مياه الشرب</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+  <!-- TEAM Work-->
+  <section id="teamwork" class="py-5 bg-light">
+    <div class="container">
+      <h3 class="section-title text-center">فريق العمل</h3>
+      <div class="row text-center g-4">
+        <div class="col-md-4">
+          <div class="card p-3 team-card shadow-sm">
+            <img src="images/WhatsApp Image 2025-08-14 at 02.51.09_dd21c571.jpg" alt="عضو الفريق" class="img-fluid rounded-circle mx-auto" style="width:120px;height:120px;object-fit:cover;">
+            <h5 class="mt-3">م. فاطمة عبد المنعم</h5>
+            <p class="text-muted">مدير المشروعات</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 team-card shadow-sm">
+            <img src="images/nada.jpg" alt="عضو الفريق" class="img-fluid rounded-circle mx-auto" style="width:120px;height:120px;object-fit:cover;">
+            <h5 class="mt-3">م. ندي محمد</h5>
+            <p class="text-muted">مهندسة جودة</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 team-card shadow-sm">
+            <img src="images/fatma1.jpg" alt="عضو الفريق" class="img-fluid rounded-circle mx-auto" style="width:120px;height:120px;object-fit:cover;">
+            <h5 class="mt-3">م. سارة محمد</h5>
+            <p class="text-muted">مهندسة جودة</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 team-card shadow-sm">
+            <img src="images/eslam.jpg" alt="عضو الفريق" class="img-fluid rounded-circle mx-auto" style="width:120px;height:120px;object-fit:cover;">
+            <h5 class="mt-3">م. إسلام محمد</h5>
+            <p class="text-muted">مهندس مشروعات</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 team-card shadow-sm">
+            <img src="images/ahmed.jpg" alt="عضو الفريق" class="img-fluid rounded-circle mx-auto" style="width:120px;height:120px;object-fit:cover;">
+            <h5 class="mt-3">م. أحمد محمد</h5>
+            <p class="text-muted">مهندس شبكات</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 team-card shadow-sm">
+            <img src="images/fatma.jpg" alt="عضو الفريق" class="img-fluid rounded-circle mx-auto" style="width:120px;height:120px;object-fit:cover;">
+            <h5 class="mt-3">م. فاطمة محمد</h5>
+            <p class="text-muted">مهندسة الصيانة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="py-4">
+    <div class="container">
+      <h3 class="section-title text-center">آراء العملاء</h3>
+      <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner text-center">
+          <div class="carousel-item active">
+            <img src="images/WhatsApp Image 2025-08-14 at 02.51.09_dd21c571.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"خدمة ممتازة ومياه نظيفة دائماً!"</p>
+            <small>- فاطمة محمد</small>
+          </div>
+          <div class="carousel-item ">
+            <img src="images/nada.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"سرعة في التوصيل ودقة في المواعيد."</p>
+            <small>- ندي محمد</small>
+          </div>
+          <div class="carousel-item ">
+            <img src="images/WhatsApp Image 2025-08-14 at 02.51.09_efd202c1.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"أفضل شركة مياه تعاملت معها."</p>
+            <small>- سارة أحمد</small>
+          </div>
+          <div class="carousel-item">
+            <img src="images/eslam.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"حقيقي من افضل الشركات فى التعامل والمواظفين كويسين جداً"</p>
+            <small>- إسلام جابر</small>
+          </div>
+          <div class="carousel-item">
+            <img src="images/fatma.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"تعامل المواظفين كويس جداً"</p>
+            <small>- سارة أحمد</small>
+          </div>
+          <div class="carousel-item">
+            <img src="images/nada.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"أفضل شركة من حيث التعامل والدقة فى المواعيد وسرعة الاستجابة والرد"</p>
+            <small>- سارة أحمد</small>
+          </div>
+          <div class="carousel-item">
+            <img src="images/ahmed.jpg" class="review-img mb-2" alt="عميل" onerror="this.src='https://via.placeholder.com/80'">
+            <p>"خدمة ممتازة حقيقي وسرعة فى التوصيل افضل شركة من حيث التعامل."</p>
+            <small>- أحمد محمد</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="py-5 bg-light">
+    <div class="container">
+      <h3 class="section-title text-center">أحدث الأخبار</h3>
+      <div class="row g-4">
+        <!-- خبر 1 -->
+        <div class="col-md-4">
+          <article class="news-card h-100">
+            <img src="images/انتهاء مشروع محطة تنقية.jpg" alt="خبر 1" class="news-img" onerror="this.src='https://via.placeholder.com/800x400?text=News'">
+            <div class="p-3">
+              <h5 class="mb-2">انتهاء مشروع محطة تنقية</h5>
+              <p class="text-muted small mb-1">أكملت الشركة مشروع محطة تنقية للمياه في مدينة النور بتاريخ 2025-07-05.</p>
+              <a href="https://aqarat.see.news/2025/08/09/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D8%A1-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%AA%D9%88%D8%B3%D8%B9%D8%A9-%D9%88%D8%A5%D9%86%D8%B4%D8%A7/" class="text-decoration-none" style="color:var(--brand); font-weight:600;">اقرأ المزيد →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- خبر 2 -->
+        <div class="col-md-4">
+          <article class="news-card h-100">
+            <img src="images/حملة توعية لسلامة المياه.jpg" alt="خبر 2" class="news-img" onerror="this.src='https://via.placeholder.com/800x400?text=News'">
+            <div class="p-3">
+              <h5 class="mb-2">حملة توعية لسلامة المياه</h5>
+              <p class="text-muted small mb-1">نظمت الشركة حملة توعية للمواطنين حول أهمية الحفاظ على مصادر المياه.</p>
+              <a href="https://mtwwc.com.eg/news-details/news-55" class="text-decoration-none" style="color:var(--brand); font-weight:600;">اقرأ المزيد →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- خبر 3 -->
+        <div class="col-md-4">
+          <article class="news-card h-100">
+            <img src="images/تركيب وحدات ترشيح جديدة.jpg" alt="خبر 3" class="news-img" onerror="this.src='https://via.placeholder.com/800x400?text=News'">
+            <div class="p-3">
+              <h5 class="mb-2">تركيب وحدات ترشيح جديدة</h5>
+              <p class="text-muted small mb-1">بدأت الشركة تركيب وحدات ترشيح لتحسين جودة المياه في المناطق الريفية.</p>
+              <a href="http://www.expoegypt.gov.eg/products/i/%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD-%D9%85%D9%8A%D8%A7%D9%87-%D8%AA%D9%86%D9%82%D9%8A%D9%87-%D9%85%D9%8A%D8%A7%D9%87-%D8%AA%D8%AD%D9%84%D9%8A%D8%A9-%D9%85%D9%8A%D8%A7%D9%87" class="text-decoration-none" style="color:var(--brand); font-weight:600;">اقرأ المزيد →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">الأسئلة الشائعة</h3>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="false" aria-controls="a1">
+                  كيف أقدّم طلب تركيب عداد مياه جديد؟
+                </button>
+              </h2>
+              <div id="a1" class="accordion-collapse collapse" aria-labelledby="q1" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  يمكنك التقديم من خلال البوابة الإلكترونية للشركة، أو زيارة أقرب فرع لخدمة العملاء مع صورة بطاقة الرقم القومي، عقد الملكية/الإيجار، ورقم الهاتف للتواصل.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                  كيف يمكنني دفع الفواتير إلكترونيًا؟
+                </button>
+              </h2>
+              <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  متاح الدفع عبر الموقع الرسمي باستخدام بطاقات الدفع، بالإضافة إلى خدمات فوري والمحافظ البنكية والتطبيقات المعتمدة.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+                  لدي شكوى تتعلق بجودة المياه، ماذا أفعل؟
+                </button>
+              </h2>
+              <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  يُرجى تسجيل شكوى عبر الخط الساخن أو نموذج “تواصل معنا”، وسيتم إرسال فريق فني لأخذ عينة وفحص الشبكة إن لزم الأمر.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">
+                  كيف أبلغ عن كسر أو تسريب في الشبكة؟
+                </button>
+              </h2>
+              <div id="a4" class="accordion-collapse collapse" aria-labelledby="q4" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  يمكن الإبلاغ فورًا عبر خدمة العملاء أو واتساب، مع تحديد العنوان بدقة وصورة إن أمكن، وسيتم توجيه أقرب فرقة صيانة.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5" aria-expanded="false" aria-controls="a5">
+                  لدي شكوى تتعلق بجودة المياه، ماذا أفعل؟
+                </button>
+              </h2>
+              <div id="a5" class="accordion-collapse collapse" aria-labelledby="q5" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  يُرجى تسجيل شكوى عبر الخط الساخن أو نموذج “تواصل معنا”، وسيتم إرسال فريق فني لأخذ عينة وفحص الشبكة إن لزم الأمر.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILLING SECTION -->
+  <section id="bills" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">استعلام عن الفواتير</h2>
+    <p class="text-center mb-5">ادخل رقم الحساب الخاص بك لعرض الفاتورة:</p>
+    
+    <form class="w-50 mx-auto" id="billForm">
+      <div class="mb-3">
+        <label for="account" class="form-label">رقم الحساب</label>
+        <input type="text" class="form-control" id="account" placeholder="أدخل رقم الحساب" required>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">عرض الفاتورة</button>
+    </form>
+    <!-- مكان عرض الفاتورة -->
+    <div id="bill-result" class="mt-4 text-center"></div>
+  </div>
+</section>
+
+<!-- our articles section -->
+  <section id="blog" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">مقالاتنا</h3>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="images/مقال1.jpg" class="card-img-top" alt="مقال 1">
+          <div class="card-body">
+            <h5 class="card-title">أهمية ترشيد استهلاك المياه</h5>
+            <p class="card-text">تعرف على طرق بسيطة تساعدك في الحفاظ على المياه بالمنزل والعمل.</p>
+            <a href="https://makkahnewspaper.com/article/592955/%D8%A5%D9%86%D9%81%D9%88%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83/%D8%A7%D9%86%D9%81%D9%88%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83-5-%D8%B7%D8%B1%D9%82-%D9%84%D8%AA%D8%B1%D8%B4%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87" class="btn btn-primary">اقرأ المزيد</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="images/مشاريع التحلية الحديثة.jpg" class="card-img-top" alt="مقال 2">
+          <div class="card-body">
+            <h5 class="card-title">مشاريع التحلية الحديثة</h5>
+            <p class="card-text">كيف تساهم محطات التحلية في سد احتياجات المناطق الساحلية؟</p>
+            <a href="https://scholar.google.com.eg/scholar?q=%D9%85%D9%82%D8%A7%D9%84+%D8%B9%D9%86+%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9+%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D8%A9+%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9&hl=ar&as_sdt=0&as_vis=1&oi=scholart" class="btn btn-primary">اقرأ المزيد</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="images/المياه والتنمية المستدامة.png" class="card-img-top" alt="مقال 3">
+          <div class="card-body">
+            <h5 class="card-title">المياه والتنمية المستدامة</h5>
+            <p class="card-text">دور مشاريع المياه في تحسين مستوى المعيشة للمجتمع.</p>
+            <a href="https://fastercapital.com/arabpreneur/%D8%B3%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87--%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B3%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87--%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AF%D8%A7%D9%85.html" class="btn btn-primary">اقرأ المزيد</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- سكشن نصائح لترشيد المياه -->
+  <section id="blog" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">نصائح لترشيد المياه</h3>
+  <div class="blog-cards">
+    <div class="card">
+      <h3>إصلاح التسريبات</h3>
+      <p>تسرب بسيط يمكن أن يهدر مئات اللترات شهرياً.</p>
+    </div>
+    <div class="card">
+      <h3>استخدام أدوات موفرة</h3>
+      <p>تركيب الحنفيات الموفرة يقلل الاستهلاك بنسبة 30%.</p>
+    </div>
+    <div class="card">
+      <h3>الري في الصباح الباكر</h3>
+      <p>يساعد على تقليل التبخر والحفاظ على المياه.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- ====== STATS (عداد متحرك) ====== -->
+  <section id="stats" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center reveal">الإحصائيات</h3>
+      <div class="row g-4 text-center">
+        <!-- Card 1 -->
+        <div class="col-6 col-md-3">
+          <div class="stat-card reveal">
+            <div class="stat-icon"><i class="bi bi-briefcase-fill"></i></div>
+            <div class="stat-number counter" data-target="30">0</div>
+            <div class="stat-label">سنة خبرة</div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-6 col-md-3">
+          <div class="stat-card reveal">
+            <div class="stat-icon"><i class="bi bi-building"></i></div>
+            <div class="stat-number counter" data-target="150">0</div>
+            <div class="stat-label">محطة مياه</div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-6 col-md-3">
+          <div class="stat-card reveal">
+            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-number counter" data-target="500000">0</div>
+            <div class="stat-label">عميل</div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="col-6 col-md-3">
+          <div class="stat-card reveal">
+            <div class="stat-icon"><i class="bi bi-droplet-half"></i></div>
+            <div class="stat-number counter" data-target="24">0</div>
+            <div class="stat-label">خدمة أساسية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  CAREERS SECTION -->
+  <section id="careers" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">الوظائف والتدريب</h3>
+    <p class="mb-4">انضم إلى فريقنا وشارك في بناء مستقبل أفضل.</p>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <div class="p-4 bg-light shadow rounded">
+          <h5>وظائف شاغرة</h5>
+          <p>مهندسين مياه – فني تشغيل – خدمة عملاء.</p>
+          <a href="#careers" class="btn btn-primary">قدم الآن</a>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="p-4 bg-light shadow rounded">
+          <h5>برامج تدريبية</h5>
+          <p>تدريب صيفي للطلاب وحديثي التخرج في مجالات هندسة المياه.</p>
+          <a href="#careers" class="btn btn-outline-primary">سجل للتدريب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- RECRUITMENT SECTION -->
+  <section id="recruitment" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">انضم لفريقنا</h3>
+    <p class="text-center mb-5">لو حابب تنضم لشركة المياه، ابعت بياناتك من خلال النموذج التالي:</p>
+    
+    <form class="w-75 mx-auto" id="careerForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">الاسم الكامل</label>
+        <input type="text" class="form-control" id="name" placeholder="اكتب اسمك" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">البريد الإلكتروني</label>
+        <input type="email" class="form-control" id="email" placeholder="example@mail.com" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="cv" class="form-label">ارفع السيرة الذاتية</label>
+        <input type="file" class="form-control" id="cv" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">إرسال</button>
+    </form>
+    <div id="career-result" class="mt-4 text-center"></div>
+  </div>
+</section>
+
+<!-- partners section -->
+<section id="partners" class="py-5 bg-light">
+  <div class="container">
+    <h3 class="section-title text-center mb-5">شركاؤنا</h3>
+    <div class="row">
+      <!-- Partner 1 -->
+      <div class="col-md-2 col-sm-4 col-6 mb-4">
+        <div class="card shadow-sm h-100 text-center p-2 partner-card">
+          <img src="images/partner1.png" class="card-img-top img-fluid" alt="شريك 1">
+          <div class="card-body p-2">
+            <p class="card-text small fw-bold">شريك 1</p>
+          </div>
+        </div>
+      </div>
+      <!-- Partner 2 -->
+      <div class="col-md-2 col-sm-4 col-6 mb-4">
+        <div class="card shadow-sm h-100 text-center p-2 partner-card">
+          <img src="images/partner2.png" class="card-img-top img-fluid" alt="شريك 2">
+          <div class="card-body p-2">
+            <p class="card-text small fw-bold">شريك 2</p>
+          </div>
+        </div>
+      </div>
+      <!-- Partner 3 -->
+      <div class="col-md-2 col-sm-4 col-6 mb-4">
+        <div class="card shadow-sm h-100 text-center p-2 partner-card">
+          <img src="images/partner3.png" class="card-img-top img-fluid" alt="شريك 3">
+          <div class="card-body p-2">
+            <p class="card-text small fw-bold">شريك 3</p>
+          </div>
+        </div>
+      </div>
+      <!-- Partner 4 -->
+      <div class="col-md-2 col-sm-4 col-6 mb-4">
+        <div class="card shadow-sm h-100 text-center p-2 partner-card">
+          <img src="images/partner4.png" class="card-img-top img-fluid" alt="شريك 4">
+          <div class="card-body p-2">
+            <p class="card-text small fw-bold">شريك 4</p>
+          </div>
+        </div>
+      </div>
+      <!-- Partner 5 -->
+      <div class="col-md-2 col-sm-4 col-6 mb-4">
+        <div class="card shadow-sm h-100 text-center p-2 partner-card">
+          <img src="images/partner5.png" class="card-img-top img-fluid" alt="شريك 5">
+          <div class="card-body p-2">
+            <p class="card-text small fw-bold">شريك 5</p>
+          </div>
+        </div>
+      </div>
+      <!-- Partner 6 -->
+      <div class="col-md-2 col-sm-4 col-6 mb-4">
+        <div class="card shadow-sm h-100 text-center p-2 partner-card">
+          <img src="images/partner6.png" class="card-img-top img-fluid" alt="شريك 6">
+          <div class="card-body p-2">
+            <p class="card-text small fw-bold">شريك 6</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- vision section -->
+<section id="vision" class="py-5">
+    <div class="container">
+    <h3 class="section-title text-center">رؤيتنا ورسالتنا</h3>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="p-3 shadow rounded bg-white">
+          <h4 class="text-primary">رؤيتنا</h4>
+          <p>أن نكون الشركة الرائدة في تقديم خدمات المياه النقية والآمنة على مستوى الجمهورية.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3 shadow rounded bg-white">
+          <h4 class="text-primary">رسالتنا</h4>
+          <p>تقديم مياه نظيفة وصحية بجودة عالية باستخدام أحدث التقنيات وبأسعار مناسبة.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3 shadow rounded bg-white">
+          <h4 class="text-primary">قيمنا</h4>
+          <p>الشفافية – الابتكار – خدمة المجتمع – الالتزام بالاستدامة البيئية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- certificates section -->
+<section id="certificates" class="py-5 bg-light">
+  <div class="container">
+    <h3 class="section-title text-center mb-5">شهاداتنا واعتماداتنا</h3>
+    <div class="row">
+      <!-- Card 1 -->
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card shadow h-100 text-center">
+          <img src="images/شهادة.jpg" class="card-img-top" alt="شهادة جودة">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">ISO 1725:2017</h5>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card shadow h-100 text-center">
+          <img src="images/شهادة بيئيه.jpg" class="card-img-top" alt="شهادة بيئية">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">شهادة بيئية</h5>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card shadow h-100 text-center">
+          <img src="images/شهادة افضل شركة.jpg" class="card-img-top" alt="جائزة">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">أفضل مشروع 2024</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- downloads section -->
+  <section id="downloads" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">تحميل الملفات</h2>
+    <p>يمكنك الاطلاع على تقاريرنا وكتيباتنا التعريفية من هنا:</p>
+    <div class="row justify-content-center">
+      <div class="col-md-4 mb-3">
+        <a href="fatma.pdf" class="btn btn-primary btn-block" download>📄 الملف التعريفي للشركة</a>
+      </div>
+      <div class="col-md-4 mb-3">
+        <a href="files/annual-report.pdf" class="btn btn-outline-primary btn-block" download>📊 التقرير السنوي</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center">تواصل معنا</h3>
+      <div class="row g-4 justify-content-center">
+        <!-- FORM -->
+        <div class="col-lg-7">
+          <div class="contact-box">
+            <form id="contactForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label">الاسم</label>
+                <input type="text" name="name" id="cname" class="form-control" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" name="email" id="cemail" class="form-control" placeholder="example@mail.com" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">الرسالة</label>
+                <textarea name="message" id="cmessage" class="form-control" rows="5" placeholder="اكتب رسالتك" required></textarea>
+              </div>
+              <div id="formAlert" class="mb-3" style="display:none;"></div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">إرسال</button>
+              </div>
+            </form>
+            <div class="mt-3 small text-muted">أو تواصلي عبر: <strong>https://alexwater.com.eg/</strong> - واتساب: <strong>+20121767877</strong></div>
+          </div>
+        </div>
+
+        <!-- CONTACT INFO CARD -->
+        <div class="col-lg-4">
+          <div class="contact-info-card">
+            <h5>معلومات الأتصال</h5>
+            <p class="mb-1"><i class="bi bi-geo-alt-fill me-2"></i>61 طريق الحرية، وسط البلد، قسم العطارين، الإسكندرية Alexandria, Egypt 21511</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill me-2"></i>الهاتف: <a href="tel:+ 125 035815700" style="color:inherit; text-decoration:none;">+20 100 000 0000</a></p>
+            <p class="mb-1"><i class="bi bi-envelope-fill me-2"></i>البريد: <a href="https://alexwater.com.eg/" style="color:inherit; text-decoration:none;">info@company.com</a></p>
+            <div style="margin-top:12px">
+              <strong>ساعات العمل:</strong>
+              <p class="mb-0 text-muted" style="margin-top:6px">السبت - الخميس: 9 صباحًا - 5 مساءً</p>
+            </div>
+            <a href="https://alexwater.com.eg/" target="_blank" class="d-inline-block mt-3 text-decoration-none" style="color:var(--brand);"><i class="bi bi-globe me-2"></i>موقعنا الرسمي</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="py-4">
+    <div class="container">
+      <h3 class="section-title text-center">موقعنا</h3>
+      <div class="ratio ratio-16x9">
+        <iframe src="https://www.google.com/maps/embed?pb=..." style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center">
+      <div class="mb-2">
+        <a href="https://www.facebook.com/AlexandriaWaterCompanyOfficial" class="text-decoration-none text-light me-2"><i class="bi bi-facebook fs-4"></i></a>
+        <a href="https://www.instagram.com/awcoegofficial/?hl=en" class="text-decoration-none text-light me-2"><i class="bi bi-instagram fs-4"></i></a>
+        <a href="https://x.com/awcoegofficial" class="text-decoration-none text-light"><i class="bi bi-twitter fs-4"></i></a>
+      </div>
+      <div>
+        <strong>شركة المياه</strong>
+        <p class="muted">حقوق النشر © 2025 شركة المياه. كل الحقوق محفوظة.</p>
+      </div>
+      <div style="text-align:left">
+        <small class="muted">هذا الموقع تم تصميمه لأغراض التدريب العملي، وتم تنفيذه بالكامل بواسطة فاطمة محمد.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="btn" title="للأعلى" style="display:none;">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+        // سكشن تقديم على وظيفه
+    document.getElementById("careerForm").addEventListener("submit", function(e){
+    e.preventDefault(); // منع إعادة تحميل الصفحة
+    
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let cv = document.getElementById("cv").value;
+    let resultDiv = document.getElementById("career-result");
+
+    if(name === "" || email === "" || cv === ""){
+      resultDiv.innerHTML = `<p class="text-danger">⚠ من فضلك املأ كل الحقول المطلوبة.</p>`;
+      return;
+    }
+
+    // رسالة نجاح وهمية
+    resultDiv.innerHTML = `
+      <div class="alert alert-success">
+        ✔شكراً ${name}! تم استلام طلبك بنجاح وسنتواصل معك على بريدك الإلكتروني: ${email}
+      </div>
+    `;
+
+    document.getElementById("careerForm").reset();
+    
+// اخفاء الرسالة بعد 3 ثواني
+setTimeout(() => {
+  resultDiv.innerHTML = "";
+}, 3000);
+  });
+
+    // سكشن تفاصيل الفاتوره
+  document.getElementById("billForm").addEventListener("submit", function(e){
+    e.preventDefault(); // يمنع الفورم من إعادة تحميل الصفحة
+
+    let account = document.getElementById("account").value;
+    let resultDiv = document.getElementById("bill-result");
+
+    if(account.trim() === ""){
+      resultDiv.innerHTML = `<p class="text-danger">⚠ من فضلك أدخل رقم الحساب.</p>`;
+      return;
+    }
+    // فاتورة وهمية
+    resultDiv.innerHTML = `
+      <div class="card shadow p-4 w-75 mx-auto">
+        <h4 class="mb-3">🧾 تفاصيل الفاتورة</h4>
+        <p><strong>رقم الحساب:</strong> ${account}</p>
+        <p><strong>قيمة الفاتورة:</strong> 150 جنيه</p>
+        <p><strong>تاريخ الاستحقاق:</strong> 30 / 08 / 2025</p>
+        <p class="text-success fw-bold">✔ الفاتورة متاحة للسداد</p>
+        <button class="btn btn-outline-danger mt-3" onclick="document.getElementById('bill-result').innerHTML=''">إخفاء الفاتورة</button>
+      </div>
+    `;
+    document.getElementById("account").value = "";
+  });
+
+    // Smooth scroll for internal links + collapse mobile nav after click
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+        const bsCollapse = document.querySelector('.navbar-collapse');
+        if(bsCollapse && bsCollapse.classList.contains('show')){
+          new bootstrap.Collapse(bsCollapse).hide();
+        }
+      });
+    });
+
+    // Back to top visibility
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=> {
+      backBtn.style.display = window.scrollY > 240 ? 'block' : 'none';
+    });
+    backBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+
+    // Front-end only form handling: show success message and reset fields
+    (function(){
+      const form = document.getElementById('contactForm');
+      const alertBox = document.getElementById('formAlert');
+
+      form.addEventListener('submit', function(e){
+        if(!form.checkValidity()){
+          form.reportValidity();
+          return;
+        }
+        e.preventDefault();
+
+        alertBox.style.display = 'block';
+        alertBox.className = 'alert alert-success';
+        alertBox.textContent = '✔ تم إرسال رسالتك بنجاح. شكراً لتواصلكم!';
+
+        form.reset();
+        setTimeout(()=> {
+          alertBox.style.display = 'none';
+        }, 3000);
+      });
+    })();
+
+        /* ====== Counters for Stats ====== */
+    (function(){
+      const counters = document.querySelectorAll('#stats .counter');
+      let counted = false;
+      function animateCounters(){
+        counters.forEach(counter=>{
+          const target = +counter.getAttribute('data-target');
+          const duration = 1200; // ms
+          const start = 0;
+          const startTime = performance.now();
+          function frame(now){
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+            const value = Math.floor(start + (target - start) * eased);
+            counter.textContent = value.toLocaleString();
+            if(progress < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+      const statsSection = document.getElementById('stats');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting && !counted){
+            counted = true;
+            animateCounters();
+          }
+        });
+      },{threshold:0.35});
+      io.observe(statsSection);
+    })();
+
+  </script>
+</body>
+</html>
